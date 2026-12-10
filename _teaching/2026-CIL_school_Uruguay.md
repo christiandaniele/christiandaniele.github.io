@@ -7,6 +7,9 @@ permalink: /teaching/2026-CIL_school_Uruguay/
 venue: "Universidad de la República (UdelaR), Facultad de Ingeniería"
 date: 2026-07-27
 location: "Montevideo, Uruguay"
+event_dates: "July 27–31, 2026"
+latitude: -34.9187
+longitude: -56.1665
 published: true
 ---
 

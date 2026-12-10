@@ -17,7 +17,8 @@ author_profile: true
 </p>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-<div id="talk-map" class="talk-map" aria-label="Map of the places where I have presented my work"></div>
+<div id="talk-map" class="talk-map" aria-label="Map of the places where I have presented my work or taught"></div>
+<p class="talk-map-legend"><span class="dot"></span> Talks &amp; posters <span class="dot dot--teaching"></span> Teaching</p>
 
 {% assign upcoming_shown = false %}
 {% assign past_shown = false %}
@@ -44,6 +45,13 @@ author_profile: true
         place: {{ post.location | jsonify }},
         kind: {{ post.type | default: "Talk" | jsonify }},
         url: {{ post.url | prepend: base_path | jsonify }} },{% endif %}{% endfor %}
+      {% for post in site.teaching %}{% if post.latitude and post.longitude %}
+      { lat: {{ post.latitude }}, lng: {{ post.longitude }},
+        title: {{ post.title | jsonify }},
+        when: {% if post.event_dates %}{{ post.event_dates | jsonify }}{% else %}{{ post.date | date: "%B %Y" | jsonify }}{% endif %},
+        place: {{ post.location | jsonify }},
+        kind: "Teaching",
+        url: {{ post.url | prepend: base_path | jsonify }} },{% endif %}{% endfor %}
     ];
     if (!window.L || !talks.length) return;
 
@@ -53,7 +61,7 @@ author_profile: true
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
 
-    // Group talks given at the same place into a single marker
+    /* Group events held at the same place into a single marker */
     var groups = {};
     talks.forEach(function (t) {
       var key = t.lat.toFixed(3) + ',' + t.lng.toFixed(3);
@@ -68,7 +76,7 @@ author_profile: true
           return '<li><a href="' + t.url + '">' + t.title + '</a><br><span>' + t.kind + ' · ' + t.when + '</span></li>';
         }).join('') + '</ul></div>';
       var icon = L.divIcon({
-        className: 'talk-marker' + (g.length > 1 ? ' talk-marker--multi' : ''),
+        className: 'talk-marker' + (g.length > 1 ? ' talk-marker--multi' : '') + (g.every(function (t) { return t.kind === 'Teaching'; }) ? ' talk-marker--teaching' : ''),
         html: g.length > 1 ? '<span>' + g.length + '</span>' : '',
         iconSize: [22, 22]
       });

@@ -205,6 +205,30 @@ body {
   }
 }
 
+.talk-marker--teaching {
+  background: #2e8b57;
+}
+
+.talk-map-legend {
+  margin: -1.6em 0 2em;
+  font-size: .78em;
+  color: var(--global-text-color-light);
+
+  .dot {
+    display: inline-block;
+    width: .8em;
+    height: .8em;
+    border-radius: 50%;
+    background: $accent;
+    vertical-align: middle;
+    margin: 0 .3em 0 .8em;
+
+    &:first-child { margin-left: 0; }
+  }
+
+  .dot--teaching { background: #2e8b57; }
+}
+
 .talk-popup {
   font-size: 13px;
   line-height: 1.35;
