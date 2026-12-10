@@ -1,0 +1,42 @@
+# Current Pokémon Champions team (Regulation M-D, doubles)
+# art = PokeAPI official artwork id
+format: "Regulation M-D · Doubles"
+team_id: "5S19VP8A0B"
+members:
+  - name: "Rotom-Wash"
+    art: 10009
+    types: [electric, water]
+    ability: "Levitate"
+    item: "Assault Vest"
+    moves: ["Volt Switch", "Electroweb", "Thunderbolt", "Hydro Pump"]
+  - name: "Heatran"
+    art: 485
+    types: [fire, steel]
+    ability: "Flash Fire"
+    item: "Shuca Berry"
+    moves: ["Heat Wave", "Flash Cannon", "Earth Power", "Protect"]
+  - name: "Beartic"
+    art: 614
+    types: [ice]
+    ability: "Slush Rush"
+    item: "Life Orb"
+    moves: ["Icicle Crash", "Close Combat", "Rock Slide", "Protect"]
+  - name: "Zangoose"
+    art: 335
+    types: [normal]
+    ability: "Toxic Boost"
+    item: "Toxic Orb"
+    moves: ["Facade", "Knock Off", "Feint", "Protect"]
+  - name: "Froslass"
+    mega: true
+    art: 10285
+    types: [ice, ghost]
+    ability: "Cursed Body"
+    item: "Froslassite"
+    moves: ["Blizzard", "Aurora Veil", "Shadow Ball", "Protect"]
+  - name: "Clefable"
+    art: 36
+    types: [fairy]
+    ability: "Unaware"
+    item: "Rocky Helmet"
+    moves: ["Moonblast", "Protect", "Follow Me", "Helping Hand"]

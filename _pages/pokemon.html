@@ -1,0 +1,34 @@
+---
+layout: archive
+title: "Pokémon Champions"
+permalink: /pokemon/
+author_profile: true
+---
+
+{% assign t = site.data.pokemon_team %}
+
+<p>Outside of research, I play competitive <strong>Pokémon Champions</strong> (VGC doubles). Here is the team I am currently using.</p>
+
+<p class="poke-meta">
+  <span class="talks-count">{{ t.format }}</span>
+  <span class="poke-meta__id">Team ID: <code>{{ t.team_id }}</code></span>
+</p>
+
+<div class="poke-grid">
+{% for p in t.members %}
+  <div class="poke-card poke-card--{{ p.types[0] }}">
+    <div class="poke-card__art">
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{{ p.art }}.png" alt="{{ p.name }}" loading="lazy">
+    </div>
+    <div class="poke-card__body">
+      <h3 class="poke-card__name">{% if p.mega %}<span class="poke-mega">Mega</span> {% endif %}{{ p.name }}</h3>
+      <div class="poke-types">{% for ty in p.types %}<span class="poke-type poke-type--{{ ty }}">{{ ty }}</span>{% endfor %}</div>
+      <p class="poke-card__info"><span>Ability</span> {{ p.ability }}</p>
+      <p class="poke-card__info"><span>Item</span> {{ p.item }}</p>
+      <ul class="poke-moves">{% for m in p.moves %}<li>{{ m }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+<p class="poke-note">Want to battle? If we meet at a conference, challenge me!</p>

@@ -1,16 +1,80 @@
 ---
 layout: archive
-title: "Talks and presentations"
+title: "Talks and posters"
 permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+{% include base_path %}
+{% assign talks_sorted = site.talks | sort: "date" | reverse %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign n_talks = site.talks | where: "type", "Talk" | size %}
+{% assign n_posters = site.talks | where: "type", "Poster" | size %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
+<p class="talks-intro">
+  Conferences and workshops where I have presented my research
+  <span class="talks-count">{{ n_talks }} talks · {{ n_posters }} poster{% if n_posters != 1 %}s{% endif %}</span>
+</p>
 
-{% endif %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<div id="talk-map" class="talk-map" aria-label="Map of the places where I have presented my work"></div>
 
-{% for post in site.talks reversed %}
+{% assign upcoming_shown = false %}
+{% assign past_shown = false %}
+<div class="talk-timeline">
+{% for post in talks_sorted %}
+  {% assign d = post.date | date: "%Y-%m-%d" %}
+  {% if d > today %}
+    {% unless upcoming_shown %}<h2 class="talk-timeline__heading">Upcoming</h2>{% assign upcoming_shown = true %}{% endunless %}
+  {% else %}
+    {% unless past_shown %}<h2 class="talk-timeline__heading">Past</h2>{% assign past_shown = true %}{% endunless %}
+  {% endif %}
   {% include archive-single-talk.html %}
 {% endfor %}
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+  (function () {
+    var talks = [
+      {% for post in talks_sorted %}{% if post.latitude and post.longitude %}
+      { lat: {{ post.latitude }}, lng: {{ post.longitude }},
+        title: {{ post.venue | default: post.title | jsonify }},
+        when: {% if post.event_dates %}{{ post.event_dates | jsonify }}{% else %}{{ post.date | date: "%B %Y" | jsonify }}{% endif %},
+        place: {{ post.location | jsonify }},
+        kind: {{ post.type | default: "Talk" | jsonify }},
+        url: {{ post.url | prepend: base_path | jsonify }} },{% endif %}{% endfor %}
+    ];
+    if (!window.L || !talks.length) return;
+
+    var map = L.map('talk-map', { scrollWheelZoom: false, worldCopyJump: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+
+    // Group talks given at the same place into a single marker
+    var groups = {};
+    talks.forEach(function (t) {
+      var key = t.lat.toFixed(3) + ',' + t.lng.toFixed(3);
+      (groups[key] = groups[key] || []).push(t);
+    });
+
+    var bounds = [];
+    Object.keys(groups).forEach(function (key) {
+      var g = groups[key];
+      var html = '<div class="talk-popup"><strong>' + g[0].place + '</strong><ul>' +
+        g.map(function (t) {
+          return '<li><a href="' + t.url + '">' + t.title + '</a><br><span>' + t.kind + ' · ' + t.when + '</span></li>';
+        }).join('') + '</ul></div>';
+      var icon = L.divIcon({
+        className: 'talk-marker' + (g.length > 1 ? ' talk-marker--multi' : ''),
+        html: g.length > 1 ? '<span>' + g.length + '</span>' : '',
+        iconSize: [22, 22]
+      });
+      L.marker([g[0].lat, g[0].lng], { icon: icon, title: g[0].place }).bindPopup(html).addTo(map);
+      bounds.push([g[0].lat, g[0].lng]);
+    });
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 5 });
+  })();
+</script>
