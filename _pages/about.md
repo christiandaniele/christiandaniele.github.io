@@ -53,7 +53,7 @@ What else?
 ======
 I love sports! In particular, beach volleyball, volleyball, tennis, and football. If you happen to meet me at a conference, don't hesitate to invite me to play. Whatever the sport, count me in!
 
-I also play competitive **Pokémon Champions**: you can find my current team [here](/pokemon/).
+I also like to pretend I play competitive **Pokémon Champions**: just for fun, testing Pokémon that are less common in the meta. You can find my current team [here](/pokemon/).
 
 News
 ======
